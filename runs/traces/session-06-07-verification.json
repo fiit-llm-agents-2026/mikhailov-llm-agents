@@ -1,0 +1,255 @@
+{
+  "user_id": "profitist-demo-2e3dff0e",
+  "prompt": {
+    "name": "food-agent-system",
+    "label": "session-07",
+    "version": 1
+  },
+  "session06": {
+    "question": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+    "pauses": [
+      {
+        "checkpoint_id": "1f1e65fa-ee7e-6310-8002-40ed9305f26b",
+        "request": {
+          "action_requests": [
+            {
+              "name": "save_memory",
+              "args": {
+                "text": "Предпочитаю гречку на завтрак.",
+                "kind": "semantic"
+              },
+              "description": "Подтвердите запись в долговременную память\n\nTool: save_memory\nArgs: {'text': 'Предпочитаю гречку на завтрак.', 'kind': 'semantic'}"
+            }
+          ],
+          "review_configs": [
+            {
+              "action_name": "save_memory",
+              "allowed_decisions": [
+                "approve",
+                "edit",
+                "reject"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "refused_transcript": "\n[шаг] SummarizationMiddleware.before_model\nI'll save that for you.\n\n\n[шаг] model\n[человек] ОТКЛОНИТЬ запись. Не повторять.\n\n[шаг] HumanInTheLoopMiddleware.after_model\n\n[шаг] SummarizationMiddleware.before_model\nПонял — не сохраняю. Вызов повторять не буду.\n\nЗаписал в рамках сессии, что вы предпочитаете гречку на завтрак, но в постоянную память это не попало, как вы и просили. Если понадобится что-то подобрать под ваши ограничения в питании — скажите, какие именно (безглютеновое, безлактозное, веганское), и я поищу через инструмент.\n[шаг] model\n\n[шаг] HumanInTheLoopMiddleware.after_model\n\n",
+    "approved_transcript": "[человек] ОДОБРИТЬ запись.\n\n[шаг] HumanInTheLoopMiddleware.after_model\n[tool] save_memory({'text': 'Предпочитаю гречку на завтрак.', 'kind': 'semantic'})\n\n[шаг] tools\n\n[шаг] SummarizationMiddleware.before_model\nГотово — сохранил: «Предпочитаю гречку на завтрак».\n\nЕсли захотите, могу подобрать продукты для завтрака с учётом ваших ограничений по питанию — только уточните, какие именно ограничения учитывать (без глютена, без лактозы, веган).\n[шаг] model\n\n[шаг] HumanInTheLoopMiddleware.after_model\n\n",
+    "memories_after_reject": 0,
+    "memories_after_approve": [
+      {
+        "text": "Предпочитаю гречку на завтрак.",
+        "kind": "semantic"
+      }
+    ],
+    "refused_checkpoint": "1f1e65fb-1108-6b4c-8006-f30cdd220819",
+    "approved_checkpoint": "1f1e65fb-2528-6816-8008-b7236196519a",
+    "refused_messages": [
+      {
+        "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+      },
+      {
+        "content": "I'll save that for you.\n\n",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "finish_reason": "tool_calls",
+          "model_name": "deepseek/deepseek-v4.1-flash",
+          "model_provider": "openai"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+        "tool_calls": [
+          {
+            "name": "save_memory",
+            "args": {
+              "text": "Предпочитаю гречку на завтрак.",
+              "kind": "semantic"
+            },
+            "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 905,
+          "output_tokens": 72,
+          "total_tokens": 977,
+          "input_token_details": {
+            "audio": 0,
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "save_memory",
+        "id": "00c5b892-19d1-4fff-a632-e2a7a1b89e03",
+        "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+        "artifact": null,
+        "status": "error"
+      },
+      {
+        "content": "Понял — не сохраняю. Вызов повторять не буду.\n\nЗаписал в рамках сессии, что вы предпочитаете гречку на завтрак, но в постоянную память это не попало, как вы и просили. Если понадобится что-то подобрать под ваши ограничения в питании — скажите, какие именно (безглютеновое, безлактозное, веганское), и я поищу через инструмент.",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "finish_reason": "stop",
+          "model_name": "deepseek/deepseek-v4.1-flash",
+          "model_provider": "openai"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a202ce-522d-732d-a972-f70fba539f23",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 1011,
+          "output_tokens": 110,
+          "total_tokens": 1121,
+          "input_token_details": {
+            "audio": 0,
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      }
+    ],
+    "approved_messages": [
+      {
+        "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "human",
+        "name": null,
+        "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+      },
+      {
+        "content": "I'll save that for you.\n\n",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "finish_reason": "tool_calls",
+          "model_name": "deepseek/deepseek-v4.1-flash",
+          "model_provider": "openai"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+        "tool_calls": [
+          {
+            "name": "save_memory",
+            "args": {
+              "text": "Предпочитаю гречку на завтрак.",
+              "kind": "semantic"
+            },
+            "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 905,
+          "output_tokens": 72,
+          "total_tokens": 977,
+          "input_token_details": {
+            "audio": 0,
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      },
+      {
+        "content": "Memory saved.",
+        "additional_kwargs": {},
+        "response_metadata": {},
+        "type": "tool",
+        "name": "save_memory",
+        "id": "c03739ef-61bc-43e6-98ef-395d667650f5",
+        "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+        "artifact": null,
+        "status": "success"
+      },
+      {
+        "content": "Готово — сохранил: «Предпочитаю гречку на завтрак».\n\nЕсли захотите, могу подобрать продукты для завтрака с учётом ваших ограничений по питанию — только уточните, какие именно ограничения учитывать (без глютена, без лактозы, веган).",
+        "additional_kwargs": {},
+        "response_metadata": {
+          "finish_reason": "stop",
+          "model_name": "deepseek/deepseek-v4.1-flash",
+          "model_provider": "openai"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a202ce-608f-7511-88de-d5263667a0d7",
+        "tool_calls": [],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 987,
+          "output_tokens": 77,
+          "total_tokens": 1064,
+          "input_token_details": {
+            "audio": 0,
+            "cache_creation": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      }
+    ],
+    "refused_traces": [
+      "a5f905eeafad11104eafcad0ccd9222b",
+      "c8746847208601ad29412d8679f1d918"
+    ],
+    "approved_traces": [
+      "3dca18f63884090da8a38c8bd7225b08",
+      "53b0e1f89701e1206cd9e3292c724969"
+    ]
+  },
+  "session07": {
+    "dialogue": [
+      {
+        "question": "Для вымышленного учебного примера вызови food_search с gluten_free=true и lactose_free=true. Затем отдельными вызовами food_check проверь buckwheat и milk. Сравни результаты по данным каталога кратко, без медицинских советов. Ничего не сохраняй в память.",
+        "transcript": "\n[шаг] SummarizationMiddleware.before_model\nI'll run the search and the two checks.\n\n\n[шаг] model\n\n[шаг] HumanInTheLoopMiddleware.after_model\n[tool] food_search({'gluten_free': True, 'lactose_free': True})\n[tool] food_check({'product_name': 'buckwheat'})\n[tool] food_check({'product_name': 'milk'})\n\n[шаг] tools\n\n[шаг] tools\n\n[шаг] tools\n\n[шаг] SummarizationMiddleware.before_model\nРезультаты по данным каталога:\n\n**food_search (gluten_free=true, lactose_free=true)** — вернул 21 позицию: buckwheat, quinoa, millet, amaranth, teff, sorghum, tapioca, cassava flour, arrowroot, chickpea flour, polenta, corn tortilla, rice noodles, glass noodles, rice paper, tamari, psyllium husk, sago, parmesan, lactose-free milk, almond milk.\n\n**food_check:**\n- **buckwheat** — gluten-free: да, lactose-free: да, vegan: да. Совпадает с критериями поиска и присутствует в его выдаче.\n- **milk** — gluten-free: да, lactose-free: **нет**, vegan: нет. Не проходит по lactose-free, и в выдаче поиска его нет (там только lactose-free milk и almond milk).\n\nКраткий вывод: из двух проверенных продуктов buckwheat соответствует обоим фильтрам, milk — нет по лактозе. Заметно, что в выдаче поиска есть parmesan, который по обычным данным не является lactose-free — это стоит учитывать при использовании каталога.\n\nВ память ничего не сохранено.\n[шаг] model\n\n[шаг] HumanInTheLoopMiddleware.after_model\n\n",
+        "trace_ids": [
+          "65cfc95cf530b20b0e2789f8c1076ecf"
+        ]
+      },
+      {
+        "question": "Проверь теперь quinoa через food_check и сравни с результатом buckwheat из прошлого ответа.",
+        "transcript": "\n[шаг] SummarizationMiddleware.before_model\n\n[шаг] model\n\n[шаг] HumanInTheLoopMiddleware.after_model\n[tool] food_check({'product_name': 'quinoa'})\n\n[шаг] tools\n\n[шаг] SummarizationMiddleware.before_model\n**food_check: quinoa** — gluten-free: да, lactose-free: да, vegan: да.\n\n**Сравнение с buckwheat** (из прошлого ответа: gluten-free — да, lactose-free — да, vegan — да): по данным каталога результаты для quinoa и buckwheat полностью совпадают по всем трём признакам. Оба также присутствуют в выдаче food_search с фильтрами gluten_free=true / lactose_free=true.\n\nВ память ничего не сохранено.\n[шаг] model\n\n[шаг] HumanInTheLoopMiddleware.after_model\n\n",
+        "trace_ids": [
+          "47a14357df9b1969fece423b3050663e"
+        ]
+      }
+    ],
+    "tools": [
+      "food_search",
+      "food_check",
+      "food_check",
+      "food_check"
+    ]
+  }
+}

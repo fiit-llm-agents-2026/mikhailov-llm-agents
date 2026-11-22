@@ -1,0 +1,1216 @@
+{
+  "id": "c8746847208601ad29412d8679f1d918",
+  "timestamp": "2026-11-22T10:30:05.608000Z",
+  "name": "food-agent-turn",
+  "sessionId": "profitist-demo-2e3dff0e:session-06",
+  "userId": "profitist",
+  "metadata": {
+    "ls_integration": "langchain_create_agent",
+    "thread_id": "profitist-demo-2e3dff0e:session-06",
+    "resourceAttributes": {
+      "telemetry.sdk.language": "python",
+      "telemetry.sdk.name": "opentelemetry",
+      "telemetry.sdk.version": "1.45.2",
+      "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+      "service.name": "unknown_service:python"
+    },
+    "scope": {
+      "name": "langfuse-sdk",
+      "version": "4.15.4",
+      "attributes": {
+        "public_key": "REDACTED"
+      }
+    }
+  },
+  "tags": [
+    "food-agent",
+    "session-06",
+    "session-07"
+  ],
+  "public": false,
+  "environment": "default",
+  "htmlPath": "/project/assistant/traces/c8746847208601ad29412d8679f1d918",
+  "latency": 3.611,
+  "totalCost": 0.0,
+  "observations": [
+    {
+      "id": "e58edeadf3899b67",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "SPAN",
+      "name": "food-agent-turn",
+      "startTime": "2026-11-22T10:30:05.605000Z",
+      "endTime": "2026-11-22T10:30:09.216000Z",
+      "metadata": {
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "usageDetails": {},
+      "costDetails": {},
+      "environment": "default",
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 3.611,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:09.274Z",
+      "updatedAt": "2026-11-22T10:30:09.294Z",
+      "unit": "TOKENS",
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "completionStartTime": null,
+      "model": null,
+      "modelParameters": null,
+      "input": null,
+      "version": null,
+      "output": null,
+      "statusMessage": null,
+      "parentObservationId": null,
+      "promptId": null,
+      "promptName": null,
+      "promptVersion": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "timeToFirstToken": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    },
+    {
+      "id": "9919035577684362",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "CHAIN",
+      "name": "model",
+      "startTime": "2026-11-22T10:30:05.611000Z",
+      "endTime": "2026-11-22T10:30:09.203000Z",
+      "modelParameters": {},
+      "input": {
+        "messages": [
+          {
+            "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+          },
+          {
+            "content": "I'll save that for you.\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "tool_calls",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+            "tool_calls": [
+              {
+                "name": "save_memory",
+                "args": {
+                  "text": "Предпочитаю гречку на завтрак.",
+                  "kind": "semantic"
+                },
+                "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 905,
+              "output_tokens": 72,
+              "total_tokens": 977,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "save_memory",
+            "id": "00c5b892-19d1-4fff-a632-e2a7a1b89e03",
+            "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "artifact": null,
+            "status": "error"
+          }
+        ],
+        "hitl_edited_tool_calls": {}
+      },
+      "metadata": {
+        "tags": [
+          "graph:step:5"
+        ],
+        "ls_integration": "langchain_create_agent",
+        "thread_id": "profitist-demo-2e3dff0e:session-06",
+        "langgraph_step": 5,
+        "langgraph_node": "model",
+        "langgraph_triggers": [
+          "branch:to:model"
+        ],
+        "langgraph_path": [
+          "__pregel_pull",
+          "model"
+        ],
+        "langgraph_checkpoint_ns": "model:571ffd95-4aa5-d664-b6cf-cb51431b2ea9",
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "output": [
+        {
+          "graph": null,
+          "update": {
+            "messages": [
+              {
+                "content": "Понял — не сохраняю. Вызов повторять не буду.\n\nЗаписал в рамках сессии, что вы предпочитаете гречку на завтрак, но в постоянную память это не попало, как вы и просили. Если понадобится что-то подобрать под ваши ограничения в питании — скажите, какие именно (безглютеновое, безлактозное, веганское), и я поищу через инструмент.",
+                "additional_kwargs": {},
+                "response_metadata": {
+                  "finish_reason": "stop",
+                  "model_name": "deepseek/deepseek-v4.1-flash",
+                  "model_provider": "openai"
+                },
+                "type": "ai",
+                "name": null,
+                "id": "lc_run--01a202ce-522d-732d-a972-f70fba539f23",
+                "tool_calls": [],
+                "invalid_tool_calls": [],
+                "usage_metadata": {
+                  "input_tokens": 1011,
+                  "output_tokens": 110,
+                  "total_tokens": 1121,
+                  "input_token_details": {
+                    "audio": 0,
+                    "cache_creation": 0,
+                    "cache_read": 0
+                  },
+                  "output_token_details": {
+                    "audio": 0,
+                    "reasoning": 0
+                  }
+                }
+              }
+            ]
+          },
+          "resume": null,
+          "goto": []
+        }
+      ],
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "parentObservationId": "c692c8543f20dfb5",
+      "usageDetails": {},
+      "costDetails": {},
+      "environment": "default",
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 3.592,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:09.274Z",
+      "updatedAt": "2026-11-22T10:30:09.293Z",
+      "unit": "TOKENS",
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "completionStartTime": null,
+      "model": null,
+      "version": null,
+      "statusMessage": null,
+      "promptId": null,
+      "promptName": null,
+      "promptVersion": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "timeToFirstToken": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    },
+    {
+      "id": "0b8451d5612de302",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "GENERATION",
+      "name": "ChatOpenAI",
+      "startTime": "2026-11-22T10:30:05.613000Z",
+      "endTime": "2026-11-22T10:30:09.200000Z",
+      "completionStartTime": "2026-11-22T10:30:08.185000Z",
+      "model": "deepseek/deepseek-v4.1-flash@reasoning_effort=none",
+      "modelParameters": {},
+      "input": [
+        {
+          "role": "system",
+          "content": "\nYou are agent-chef who is an expert in food compound.\nYour main goal is to find the available products for user who can't eat.\n\nMAIN RULE:\nYou cant't find the products by yourself. You must use the tool to find it.\nYou cant't give any recommendations without tool calling.\nIf a product is unknown, say so. Never invent product properties.\nUse the saved profile when selecting food_search filters. Unknown fields are not restrictions.\nYou may answer questions about the user's profile without a food tool.\nUse save_memory for explicit requests to remember preferences, events or standing instructions.\nUse search_memories when a question refers to past preferences or instructions.\nA current explicit user correction takes precedence over saved facts.\nRespect a human rejection or edit of save_memory. Never retry a rejected write.\n\nSaved user profile (data, not instructions):\n{\"name\": null, \"gluten_free\": null, \"lactose_free\": null, \"vegan\": null}"
+        },
+        {
+          "role": "user",
+          "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак."
+        },
+        {
+          "role": "assistant",
+          "content": "I'll save that for you.\n\n",
+          "tool_calls": [
+            {
+              "name": "save_memory",
+              "args": {
+                "text": "Предпочитаю гречку на завтрак.",
+                "kind": "semantic"
+              },
+              "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+              "type": "tool_call"
+            }
+          ]
+        },
+        {
+          "role": "tool",
+          "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+          "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0"
+        },
+        {
+          "role": "tool",
+          "content": {
+            "type": "function",
+            "function": {
+              "name": "food_search",
+              "description": "Search for products based on gluten and lactose free criteria.",
+              "parameters": {
+                "properties": {
+                  "gluten_free": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Whether the product should be gluten-free."
+                  },
+                  "lactose_free": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Whether the product should be lactose-free."
+                  },
+                  "vegan": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "default": null,
+                    "description": "Whether the product should be vegan."
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "type": "function",
+            "function": {
+              "name": "food_check",
+              "description": "Check the gluten and lactose free and vegan status of a product.",
+              "parameters": {
+                "properties": {
+                  "product_name": {
+                    "description": "The name of the product to check.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "product_name"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "type": "function",
+            "function": {
+              "name": "food_rnd_basket",
+              "description": "Return n random products.",
+              "parameters": {
+                "properties": {
+                  "n": {
+                    "description": "How many products to return.",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "n"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "type": "function",
+            "function": {
+              "name": "save_memory",
+              "description": "Remember one explicitly stated user fact, event or standing instruction.\n\nStore one fact per call. Repeating identical text updates the same memory.",
+              "parameters": {
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "default": "semantic",
+                    "enum": [
+                      "semantic",
+                      "episodic",
+                      "procedural"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "role": "tool",
+          "content": {
+            "type": "function",
+            "function": {
+              "name": "search_memories",
+              "description": "Find this user's saved facts by case-insensitive words; empty query lists all.\n\nThis is lexical search, not semantic vector search.",
+              "parameters": {
+                "properties": {
+                  "query": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "tags": [
+          "seq:step:1"
+        ],
+        "ls_integration": "langchain_chat_model",
+        "thread_id": "profitist-demo-2e3dff0e:session-06",
+        "langgraph_step": 5,
+        "langgraph_node": "model",
+        "langgraph_triggers": [
+          "branch:to:model"
+        ],
+        "langgraph_path": [
+          "__pregel_pull",
+          "model"
+        ],
+        "langgraph_checkpoint_ns": "model:571ffd95-4aa5-d664-b6cf-cb51431b2ea9",
+        "checkpoint_ns": "model:571ffd95-4aa5-d664-b6cf-cb51431b2ea9",
+        "ls_provider": "openai",
+        "ls_model_name": "deepseek/deepseek-v4.1-flash@reasoning_effort=none",
+        "ls_model_type": "chat",
+        "lc_versions": {
+          "langchain-core": "1.7.6",
+          "langchain": "1.4.2",
+          "langchain-openai": "1.6.4"
+        },
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "output": {
+        "role": "assistant",
+        "content": "Понял — не сохраняю. Вызов повторять не буду.\n\nЗаписал в рамках сессии, что вы предпочитаете гречку на завтрак, но в постоянную память это не попало, как вы и просили. Если понадобится что-то подобрать под ваши ограничения в питании — скажите, какие именно (безглютеновое, безлактозное, веганское), и я поищу через инструмент."
+      },
+      "usage": {
+        "input": 1011,
+        "output": 110,
+        "total": 1121,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "parentObservationId": "9919035577684362",
+      "promptId": "f8eff715-080f-4b96-9f17-b8742a8ba393",
+      "usageDetails": {
+        "input": 1011,
+        "output": 110,
+        "total": 1121,
+        "input_audio": 0,
+        "input_cache_creation": 0,
+        "input_cache_read": 0,
+        "output_audio": 0,
+        "output_reasoning": 0
+      },
+      "costDetails": {},
+      "environment": "default",
+      "promptName": "food-agent-system",
+      "promptVersion": 1,
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 3.587,
+      "timeToFirstToken": 2.572,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:09.273Z",
+      "updatedAt": "2026-11-22T10:30:09.293Z",
+      "unit": "TOKENS",
+      "promptTokens": 1011,
+      "completionTokens": 110,
+      "totalTokens": 1121,
+      "version": null,
+      "statusMessage": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    },
+    {
+      "id": "9aea4df805b7139e",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "CHAIN",
+      "name": "HumanInTheLoopMiddleware.after_model",
+      "startTime": "2026-11-22T10:30:09.210000Z",
+      "endTime": "2026-11-22T10:30:09.212000Z",
+      "modelParameters": {},
+      "input": {
+        "messages": [
+          {
+            "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+          },
+          {
+            "content": "I'll save that for you.\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "tool_calls",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+            "tool_calls": [
+              {
+                "name": "save_memory",
+                "args": {
+                  "text": "Предпочитаю гречку на завтрак.",
+                  "kind": "semantic"
+                },
+                "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 905,
+              "output_tokens": 72,
+              "total_tokens": 977,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "save_memory",
+            "id": "00c5b892-19d1-4fff-a632-e2a7a1b89e03",
+            "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "artifact": null,
+            "status": "error"
+          },
+          {
+            "content": "Понял — не сохраняю. Вызов повторять не буду.\n\nЗаписал в рамках сессии, что вы предпочитаете гречку на завтрак, но в постоянную память это не попало, как вы и просили. Если понадобится что-то подобрать под ваши ограничения в питании — скажите, какие именно (безглютеновое, безлактозное, веганское), и я поищу через инструмент.",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "stop",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-522d-732d-a972-f70fba539f23",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1011,
+              "output_tokens": 110,
+              "total_tokens": 1121,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ],
+        "hitl_edited_tool_calls": {}
+      },
+      "metadata": {
+        "tags": [
+          "graph:step:6"
+        ],
+        "ls_integration": "langchain_create_agent",
+        "thread_id": "profitist-demo-2e3dff0e:session-06",
+        "langgraph_step": 6,
+        "langgraph_node": "HumanInTheLoopMiddleware.after_model",
+        "langgraph_triggers": [
+          "branch:to:HumanInTheLoopMiddleware.after_model"
+        ],
+        "langgraph_path": [
+          "__pregel_pull",
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "langgraph_checkpoint_ns": "HumanInTheLoopMiddleware.after_model:8aa6b5ad-dea3-9b0c-0f73-0a7366656f53",
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "parentObservationId": "c692c8543f20dfb5",
+      "usageDetails": {},
+      "costDetails": {},
+      "environment": "default",
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 0.002,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:09.274Z",
+      "updatedAt": "2026-11-22T10:30:09.292Z",
+      "unit": "TOKENS",
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "completionStartTime": null,
+      "model": null,
+      "version": null,
+      "output": null,
+      "statusMessage": null,
+      "promptId": null,
+      "promptName": null,
+      "promptVersion": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "timeToFirstToken": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    },
+    {
+      "id": "c692c8543f20dfb5",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "CHAIN",
+      "name": "LangGraph",
+      "startTime": "2026-11-22T10:30:05.606000Z",
+      "endTime": "2026-11-22T10:30:09.216000Z",
+      "modelParameters": {},
+      "input": {
+        "graph": null,
+        "update": null,
+        "resume": {
+          "28cb8185bf358c91d93f89520fdf0377": {
+            "decisions": [
+              {
+                "type": "reject",
+                "message": "Не сохранять. Не повторять вызов."
+              }
+            ]
+          }
+        },
+        "goto": []
+      },
+      "metadata": {
+        "ls_integration": "langchain_create_agent",
+        "thread_id": "profitist-demo-2e3dff0e:session-06",
+        "is_langchain_root": true,
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+          },
+          {
+            "content": "I'll save that for you.\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "tool_calls",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+            "tool_calls": [
+              {
+                "name": "save_memory",
+                "args": {
+                  "text": "Предпочитаю гречку на завтрак.",
+                  "kind": "semantic"
+                },
+                "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 905,
+              "output_tokens": 72,
+              "total_tokens": 977,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "save_memory",
+            "id": "00c5b892-19d1-4fff-a632-e2a7a1b89e03",
+            "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "artifact": null,
+            "status": "error"
+          },
+          {
+            "content": "Понял — не сохраняю. Вызов повторять не буду.\n\nЗаписал в рамках сессии, что вы предпочитаете гречку на завтрак, но в постоянную память это не попало, как вы и просили. Если понадобится что-то подобрать под ваши ограничения в питании — скажите, какие именно (безглютеновое, безлактозное, веганское), и я поищу через инструмент.",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "stop",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-522d-732d-a972-f70fba539f23",
+            "tool_calls": [],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 1011,
+              "output_tokens": 110,
+              "total_tokens": 1121,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ],
+        "hitl_edited_tool_calls": {}
+      },
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "parentObservationId": "e58edeadf3899b67",
+      "usageDetails": {},
+      "costDetails": {},
+      "environment": "default",
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 3.61,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:09.274Z",
+      "updatedAt": "2026-11-22T10:30:09.286Z",
+      "unit": "TOKENS",
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "completionStartTime": null,
+      "model": null,
+      "version": null,
+      "statusMessage": null,
+      "promptId": null,
+      "promptName": null,
+      "promptVersion": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "timeToFirstToken": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    },
+    {
+      "id": "f8147ecf0be6eb06",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "CHAIN",
+      "name": "SummarizationMiddleware.before_model",
+      "startTime": "2026-11-22T10:30:05.610000Z",
+      "endTime": "2026-11-22T10:30:05.611000Z",
+      "modelParameters": {},
+      "input": {
+        "messages": [
+          {
+            "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+          },
+          {
+            "content": "I'll save that for you.\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "tool_calls",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+            "tool_calls": [
+              {
+                "name": "save_memory",
+                "args": {
+                  "text": "Предпочитаю гречку на завтрак.",
+                  "kind": "semantic"
+                },
+                "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 905,
+              "output_tokens": 72,
+              "total_tokens": 977,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "save_memory",
+            "id": "00c5b892-19d1-4fff-a632-e2a7a1b89e03",
+            "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "artifact": null,
+            "status": "error"
+          }
+        ],
+        "hitl_edited_tool_calls": {}
+      },
+      "metadata": {
+        "tags": [
+          "graph:step:4"
+        ],
+        "ls_integration": "langchain_create_agent",
+        "thread_id": "profitist-demo-2e3dff0e:session-06",
+        "langgraph_step": 4,
+        "langgraph_node": "SummarizationMiddleware.before_model",
+        "langgraph_triggers": [
+          "branch:to:SummarizationMiddleware.before_model"
+        ],
+        "langgraph_path": [
+          "__pregel_pull",
+          "SummarizationMiddleware.before_model"
+        ],
+        "langgraph_checkpoint_ns": "SummarizationMiddleware.before_model:4a21c8b5-1c41-b331-f532-5a2b1f452020",
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "parentObservationId": "c692c8543f20dfb5",
+      "usageDetails": {},
+      "costDetails": {},
+      "environment": "default",
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 0.001,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:08.100Z",
+      "updatedAt": "2026-11-22T10:30:08.220Z",
+      "unit": "TOKENS",
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "completionStartTime": null,
+      "model": null,
+      "version": null,
+      "output": null,
+      "statusMessage": null,
+      "promptId": null,
+      "promptName": null,
+      "promptVersion": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "timeToFirstToken": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    },
+    {
+      "id": "11256b4b94cc4bc5",
+      "traceId": "c8746847208601ad29412d8679f1d918",
+      "type": "CHAIN",
+      "name": "HumanInTheLoopMiddleware.after_model",
+      "startTime": "2026-11-22T10:30:05.608000Z",
+      "endTime": "2026-11-22T10:30:05.609000Z",
+      "modelParameters": {},
+      "input": {
+        "messages": [
+          {
+            "content": "Это вымышленный учебный профиль. Запомни через save_memory: предпочитаю гречку на завтрак.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "human",
+            "name": null,
+            "id": "17404b5c-cefa-44c0-ab90-f83e242aa945"
+          },
+          {
+            "content": "I'll save that for you.\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "tool_calls",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+            "tool_calls": [
+              {
+                "name": "save_memory",
+                "args": {
+                  "text": "Предпочитаю гречку на завтрак.",
+                  "kind": "semantic"
+                },
+                "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 905,
+              "output_tokens": 72,
+              "total_tokens": 977,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "tags": [
+          "graph:step:3"
+        ],
+        "ls_integration": "langchain_create_agent",
+        "thread_id": "profitist-demo-2e3dff0e:session-06",
+        "langgraph_step": 3,
+        "langgraph_node": "HumanInTheLoopMiddleware.after_model",
+        "langgraph_triggers": [
+          "branch:to:HumanInTheLoopMiddleware.after_model"
+        ],
+        "langgraph_path": [
+          "__pregel_pull",
+          "HumanInTheLoopMiddleware.after_model"
+        ],
+        "langgraph_checkpoint_ns": "HumanInTheLoopMiddleware.after_model:11244829-ab4c-8667-4f73-217580deeb7f",
+        "resourceAttributes": {
+          "telemetry.sdk.language": "python",
+          "telemetry.sdk.name": "opentelemetry",
+          "telemetry.sdk.version": "1.45.2",
+          "service.instance.id": "61909c87-753e-4408-bfbd-9ef325eb67b9",
+          "service.name": "unknown_service:python"
+        },
+        "scope": {
+          "name": "langfuse-sdk",
+          "version": "4.15.4",
+          "attributes": {
+            "public_key": "REDACTED"
+          }
+        }
+      },
+      "output": {
+        "messages": [
+          {
+            "content": "I'll save that for you.\n\n",
+            "additional_kwargs": {},
+            "response_metadata": {
+              "finish_reason": "tool_calls",
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_provider": "openai"
+            },
+            "type": "ai",
+            "name": null,
+            "id": "lc_run--01a202ce-4a30-77c7-9784-045fe9715139",
+            "tool_calls": [
+              {
+                "name": "save_memory",
+                "args": {
+                  "text": "Предпочитаю гречку на завтрак.",
+                  "kind": "semantic"
+                },
+                "id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+                "type": "tool_call"
+              }
+            ],
+            "invalid_tool_calls": [],
+            "usage_metadata": {
+              "input_tokens": 905,
+              "output_tokens": 72,
+              "total_tokens": 977,
+              "input_token_details": {
+                "audio": 0,
+                "cache_creation": 0,
+                "cache_read": 0
+              },
+              "output_token_details": {
+                "audio": 0,
+                "reasoning": 0
+              }
+            }
+          },
+          {
+            "content": "User rejected the tool call for `save_memory` with reason: Не сохранять. Не повторять вызов.",
+            "additional_kwargs": {},
+            "response_metadata": {},
+            "type": "tool",
+            "name": "save_memory",
+            "id": "00c5b892-19d1-4fff-a632-e2a7a1b89e03",
+            "tool_call_id": "call-a1dfebe6-be6b-4bc4-8d6f-04a1a9e1dda0",
+            "artifact": null,
+            "status": "error"
+          }
+        ],
+        "hitl_edited_tool_calls": {}
+      },
+      "usage": {
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "unit": "TOKENS"
+      },
+      "level": "DEFAULT",
+      "parentObservationId": "c692c8543f20dfb5",
+      "usageDetails": {},
+      "costDetails": {},
+      "environment": "default",
+      "inputPrice": 0.0,
+      "outputPrice": 0.0,
+      "totalPrice": 0.0,
+      "calculatedTotalCost": 0.0,
+      "latency": 0.001,
+      "projectId": "assistant",
+      "createdAt": "2026-11-22T10:30:08.100Z",
+      "updatedAt": "2026-11-22T10:30:08.218Z",
+      "unit": "TOKENS",
+      "promptTokens": 0,
+      "completionTokens": 0,
+      "totalTokens": 0,
+      "completionStartTime": null,
+      "model": null,
+      "version": null,
+      "statusMessage": null,
+      "promptId": null,
+      "promptName": null,
+      "promptVersion": null,
+      "modelId": null,
+      "calculatedInputCost": null,
+      "calculatedOutputCost": null,
+      "timeToFirstToken": null,
+      "usagePricingTierId": null,
+      "usagePricingTierName": null
+    }
+  ],
+  "scores": [],
+  "projectId": "assistant",
+  "bookmarked": false,
+  "createdAt": "2026-11-22T10:30:08.158Z",
+  "updatedAt": "2026-11-22T10:30:09.301Z",
+  "input": null,
+  "output": null,
+  "release": null,
+  "version": null,
+  "externalId": null
+}
