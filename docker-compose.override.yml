@@ -1,0 +1,22 @@
+services:
+  langfuse-worker:
+    image: docker.io/langfuse/langfuse-worker:3.224.0
+  langfuse-web:
+    image: docker.io/langfuse/langfuse:3.224.0
+    environment:
+      LANGFUSE_INIT_ORG_ID: agents-course
+      LANGFUSE_INIT_ORG_NAME: LLM Agents Course
+      LANGFUSE_INIT_PROJECT_ID: assistant
+      LANGFUSE_INIT_PROJECT_NAME: My assistant
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY}
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: ${LANGFUSE_SECRET_KEY}
+      LANGFUSE_INIT_USER_EMAIL: ${LANGFUSE_USER_EMAIL}
+      LANGFUSE_INIT_USER_NAME: Student
+      LANGFUSE_INIT_USER_PASSWORD: ${LANGFUSE_USER_PASSWORD}
+  clickhouse:                     # upstream floats :latest; 26.x reads epoch-millis as seconds -> year 9999
+    image: docker.io/clickhouse/clickhouse-server:25.8
+  postgres:                       # langfuse's own database, not the one you add later
+    environment:
+      POSTGRES_PASSWORD: ${LANGFUSE_POSTGRES_PASSWORD:-postgres}
+    ports: !override              # 5432 is taken by the local Postgres
+      - 127.0.0.1:5433:5432
