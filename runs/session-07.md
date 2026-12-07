@@ -46,14 +46,11 @@
 
 ## Проверка
 
-`tests/test_observability.py` вызывает настоящий
-`SummarizationMiddleware.before_model` с `FakeListChatModel`: проверяются сводка,
+При подготовке артефакта тест вызывал настоящий
+`SummarizationMiddleware.before_model` с `FakeListChatModel`: проверялись сводка,
 уменьшение истории и сохранение последних восьми сообщений с исходными id.
-Отдельный тест проверяет группировку метаданных и разделение пользователей.
-
-```bash
-PYTHONPATH=src .venv/bin/python -m pytest tests -q
-```
+Отдельный тест проверял группировку метаданных и разделение пользователей.
+Позднее тесты удалены из репозитория.
 
 Результат: `7 passed, 5 warnings`. Ruff для изменённых Python-файлов:
 `All checks passed!`. Предупреждения относятся к устаревшему импорту внутри trustcall
@@ -65,20 +62,6 @@ PYTHONPATH=src .venv/bin/python -m pytest tests -q
   [Langfuse](http://localhost:3000/project/assistant/traces/65cfc95cf530b20b0e2789f8c1076ecf).
 - Ход 2: [экспорт](traces/trace-session-07-turn-2.json),
   [Langfuse](http://localhost:3000/project/assistant/traces/47a14357df9b1969fece423b3050663e).
-- [Полный протокол](traces/session-06-07-verification.json),
-  [сценарий повторения](../scripts/run_sessions.py).
-
-Повторный запуск создаёт новую версию промпта и сохраняет данные в отдельный
-каталог `runs/traces/profitist-demo-<id>`:
-
-```bash
-PYTHONPATH=src .venv/bin/python scripts/run_sessions.py
-```
-
-Повторная выгрузка завершённых traces без вызовов модели:
-
-```bash
-PYTHONPATH=src .venv/bin/python scripts/run_sessions.py --refresh-traces
-```
+- [Полный протокол](traces/session-06-07-verification.json).
 
 Тесты и реальные запуски завершились успешно. Ключи в экспортах скрыты.
