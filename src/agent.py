@@ -17,6 +17,7 @@ from langfuse import get_client
 from langfuse.langchain import CallbackHandler
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.graph.state import CompiledStateGraph
+from langgraph.store.base import BaseStore
 from langgraph.store.sqlite import SqliteStore
 from langgraph.types import Checkpointer, Command
 from trustcall import create_extractor
@@ -101,7 +102,7 @@ def memory_middlewares(memory: str, *, model=None) -> list:
 def build_agent(
     checkpointer: Checkpointer,
     middlewares: list,
-    store: SqliteStore,
+    store: BaseStore,
     *,
     model=None,
     system_prompt: str = SYSTEM,
@@ -131,7 +132,7 @@ def process_extractor(
     extractor,
     question: str,
     user_id: str,
-    store: SqliteStore,
+    store: BaseStore,
     *,
     config: dict | None = None,
 ):
